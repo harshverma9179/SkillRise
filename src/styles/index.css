@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --neo-ink: #111111;
+  --neo-cream: #fbf8ee;
+  --neo-paper: #fffdf6;
+  --neo-mint: #bfe5df;
+  --neo-mint-strong: #2bbfaf;
+  --neo-blue: #c9e9fb;
+  --neo-yellow: #ffd86b;
+  --neo-coral: #ff9d8a;
+  --neo-shadow: 5px 5px 0 var(--neo-ink);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(191, 229, 223, 0.75), transparent 28%),
+    radial-gradient(circle at 92% 22%, rgba(255, 216, 107, 0.35), transparent 24%),
+    var(--neo-cream);
+  color: var(--neo-ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.light body,
+body.light {
+  background: var(--neo-cream);
+  color: var(--neo-ink);
+}
+
+@layer components {
+  .glass {
+    border: 2px solid var(--neo-ink);
+    background: var(--neo-paper);
+    box-shadow: var(--neo-shadow);
+    backdrop-filter: none;
+  }
+
+  .light .glass {
+    @apply border-slate-200 bg-white/80 shadow-none;
+  }
+
+  .page-pad {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+
+  .section {
+    @apply mx-auto w-full max-w-7xl py-14 sm:py-20;
+  }
+
+  .focus-ring {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+    --tw-ring-color: var(--neo-mint-strong);
+    --tw-ring-offset-color: var(--neo-cream);
+  }
+}
+
+.animated-grid {
+  background-image:
+    linear-gradient(rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 17, 17, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, black, transparent 82%);
+}
+
+.neo-bg {
+  background:
+    radial-gradient(circle at 14% 10%, rgba(191, 229, 223, 0.78), transparent 28%),
+    radial-gradient(circle at 82% 12%, rgba(201, 233, 251, 0.8), transparent 30%),
+    radial-gradient(circle at 78% 72%, rgba(255, 216, 107, 0.32), transparent 24%),
+    var(--neo-cream);
+}
+
+.neo-panel {
+  border: 2px solid var(--neo-ink);
+  background: var(--neo-paper);
+  box-shadow: var(--neo-shadow);
+}
+
+.bg-ink,
+.bg-orbit {
+  background-color: var(--neo-cream) !important;
+}
+
+.text-white,
+[class*='text-white/'] {
+  color: var(--neo-ink) !important;
+}
+
+[class*='border-white/'] {
+  border-color: var(--neo-ink) !important;
+}
+
+[class*='bg-white/'] {
+  background-color: rgba(255, 253, 246, 0.72) !important;
+}
+
+.shadow-glow,
+.shadow-mint,
+.shadow-inner {
+  box-shadow: var(--neo-shadow) !important;
+}
+
+.rounded-2xl,
+.rounded-lg {
+  border-radius: 14px;
+}
+
+input,
+textarea,
+select {
+  border: 2px solid var(--neo-ink) !important;
+  background: #fffef9 !important;
+  color: var(--neo-ink) !important;
+  box-shadow: 3px 3px 0 var(--neo-ink);
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  box-shadow: none;
+}
+
+button,
+a {
+  text-decoration-thickness: 2px;
+}
+
+article,
+details,
+blockquote {
+  color: var(--neo-ink);
+}
+
+iframe {
+  border: 2px solid var(--neo-ink) !important;
+  box-shadow: 4px 4px 0 var(--neo-ink);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
